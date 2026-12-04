@@ -1,0 +1,5 @@
+:host { display:block; min-height:100vh; background:#f6f8fb; }
+.navbar { padding: .9rem 1.5rem; background:#ffffff !important; }
+.navbar-brand { font-weight:700; color:#203a59; letter-spacing:.2px; }
+.nav-link { color:#36536e !important; font-weight:600; margin-left:1rem; }
+.nav-link.active { color:#14877c !important; }

@@ -1,0 +1,39 @@
+<div class="container page-wrap">
+  <div class="page-heading">
+    <div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h2>Add a New Book</h2>
+      <p class="subheading">Enter the book details below to add it to your list.</p></div>
+    <a class="btn btn-outline-secondary" routerLink="/books-list">Back to Books</a>
+  </div>
+  <div class="form-card">
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>ISBN</label><input class="form-control" type="text" formControlName="isbn" placeholder="978-...">
+          <small class="text-danger" *ngIf="bookForm.get('isbn')?.touched && bookForm.get('isbn')?.invalid">ISBN is required.</small>
+        </div>
+        <div class="form-group col-md-6">
+          <label>Title</label><input class="form-control" type="text" formControlName="title" placeholder="Book title">
+          <small class="text-danger" *ngIf="bookForm.get('title')?.touched && bookForm.get('title')?.invalid">Title is required.</small>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label>Author</label><input class="form-control" type="text" formControlName="author" placeholder="Author name">
+        </div>
+        <div class="form-group col-md-6">
+          <label>Published Year</label><input class="form-control" type="text" formControlName="published_year" placeholder="2024">
+          <small class="text-danger" *ngIf="bookForm.get('published_year')?.touched && bookForm.get('published_year')?.invalid">Enter a four-digit year.</small>
+        </div>
+      </div>
+      <div class="form-group"><label>Description</label>
+        <textarea class="form-control" rows="3" formControlName="description" placeholder="Short description"></textarea></div>
+      <div class="form-group"><label>Publisher</label>
+        <input class="form-control" type="text" formControlName="publisher" placeholder="Publisher name"></div>
+      <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+      <button class="btn btn-primary btn-add" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Saving...' : 'Add Book' }}
+      </button>
+    </form>
+  </div>
+</div>

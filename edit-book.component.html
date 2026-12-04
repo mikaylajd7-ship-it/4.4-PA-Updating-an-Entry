@@ -1,0 +1,53 @@
+<div class="container page-wrap">
+  <div class="page-heading">
+    <div><p class="eyebrow">UPDATE YOUR COLLECTION</p><h2>Edit Book</h2>
+      <p class="subheading">Update the book information and save your changes.</p></div>
+    <a class="btn btn-outline-secondary" routerLink="/books-list">Back to Books</a>
+  </div>
+
+  <div class="form-card">
+    <div *ngIf="isLoading" class="empty-state">Loading book details...</div>
+    <form *ngIf="!isLoading && !errorMessage" [formGroup]="bookForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="isbn">ISBN</label>
+          <input id="isbn" class="form-control" type="text" formControlName="isbn">
+          <small class="text-danger" *ngIf="bookForm.get('isbn')?.touched && bookForm.get('isbn')?.invalid">ISBN is required.</small>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="title">Title</label>
+          <input id="title" class="form-control" type="text" formControlName="title">
+          <small class="text-danger" *ngIf="bookForm.get('title')?.touched && bookForm.get('title')?.invalid">Title is required.</small>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="author">Author</label>
+          <input id="author" class="form-control" type="text" formControlName="author">
+          <small class="text-danger" *ngIf="bookForm.get('author')?.touched && bookForm.get('author')?.invalid">Author is required.</small>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="published_year">Published Year</label>
+          <input id="published_year" class="form-control" type="text" formControlName="published_year" maxlength="4">
+          <small class="text-danger" *ngIf="bookForm.get('published_year')?.touched && bookForm.get('published_year')?.invalid">Enter a four-digit year.</small>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" class="form-control" rows="4" formControlName="description"></textarea>
+        <small class="text-danger" *ngIf="bookForm.get('description')?.touched && bookForm.get('description')?.invalid">Description is required.</small>
+      </div>
+      <div class="form-group">
+        <label for="publisher">Publisher</label>
+        <input id="publisher" class="form-control" type="text" formControlName="publisher">
+        <small class="text-danger" *ngIf="bookForm.get('publisher')?.touched && bookForm.get('publisher')?.invalid">Publisher is required.</small>
+      </div>
+      <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <button class="btn btn-save" type="submit" [disabled]="isSaving">
+        {{ isSaving ? 'Saving Changes...' : 'Save Changes' }}
+      </button>
+      <a class="btn btn-light ml-2" routerLink="/books-list">Cancel</a>
+    </form>
+    <div *ngIf="!isLoading && errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+  </div>
+</div>

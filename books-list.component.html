@@ -1,0 +1,47 @@
+<div class="container page-wrap">
+  <div class="page-heading">
+    <div><p class="eyebrow">READING COLLECTION</p><h2>Books List</h2>
+      <p class="subheading">Browse and manage the books saved in your MongoDB collection.</p></div>
+    <a class="btn btn-add" routerLink="/add-book">+ Add Book</a>
+  </div>
+
+  <div class="alert alert-success" *ngIf="showAddedMessage">Your book was added successfully.</div>
+  <div class="alert alert-success" *ngIf="showUpdatedMessage">Your book was updated successfully.</div>
+  <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="table-card">
+    <div *ngIf="isLoading" class="empty-state">Loading books...</div>
+    <div *ngIf="!isLoading && Books.length === 0" class="empty-state">
+      No books found. Select Add Book to create your first record.
+    </div>
+    <div class="table-responsive" *ngIf="!isLoading && Books.length > 0">
+      <table class="table table-hover mb-0">
+        <thead><tr>
+          <th>Id</th><th>ISBN</th><th>Title</th><th>Author</th>
+          <th>Description</th><th>Year</th><th>Publisher</th><th class="text-center">Actions</th>
+        </tr></thead>
+        <tbody>
+          <tr *ngFor="let book of Books">
+            <th scope="row" class="id-cell">{{book._id}}</th>
+            <td>{{book.isbn}}</td>
+            <td class="book-title">{{book.title}}</td>
+            <td>{{book.author}}</td>
+            <td>{{book.description}}</td>
+            <td>{{book.published_year}}</td>
+            <td>{{book.publisher}}</td>
+            <td class="text-center action-cell">
+              <a class="btn btn-sm btn-edit" [routerLink]="['/edit-book', book._id]">Edit</a>
+              <button class="btn btn-sm btn-delete" type="button"
+                [disabled]="deletingBookId === book._id"
+                (click)="onDelete(book._id)">
+                {{ deletingBookId === book._id ? 'Deleting...' : 'Delete' }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="record-count">{{ Books.length }} book record(s)</p>
+</div>
