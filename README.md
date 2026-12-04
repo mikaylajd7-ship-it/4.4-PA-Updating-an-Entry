@@ -45,8 +45,4 @@ Open `http://localhost:4200/`. The Express API listens on port `8000`.
 5. Refresh the page and confirm the changes remain stored in MongoDB.
 6. Try leaving a required field blank or entering a Published Year that is not four digits. The form should prevent submission.
 
-## Screenshots
-The `screenshots/` directory contains illustrative evidence images for the book list, pre-populated edit form, and updated book list. These are mockups, not live captures from a running application. Replace them with actual screenshots after running and testing the app in VCASTLE or on your computer if your instructor requires live screenshots.
 
-## GitHub submission
-Suggested repository name: `CRUD-Update-Booklist`. Create a GitHub repository and select the Node `.gitignore`, push this project, and add your instructor under Settings > Collaborators. This package prepares the source files locally but does not create the remote repository, push commits, or send the collaborator invitation.
